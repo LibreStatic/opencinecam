@@ -52,6 +52,18 @@ class CameraReadbackTest {
         assertFalse(samples(390).withinTolerance)
     }
 
+    @Test fun isoSubstitutionNamesTheRequestOnlyWhenTheCameraUsesAnotherIso() {
+        assertNull(isoSubstitution(400, 400))
+        // Quantised gain steps are the requested ISO.
+        assertNull(isoSubstitution(400, 398))
+        // The Razr floors MANUAL RAW video at 143 although it advertises 71.
+        assertEquals(126, isoSubstitution(126, 143))
+        assertEquals(100, isoSubstitution(100, 143))
+        assertNull(isoSubstitution(null, 143))
+        assertNull(isoSubstitution(126, null))
+        assertNull(isoSubstitution(null, null))
+    }
+
     @Test fun eachDisagreementIsListedOnce() {
         assertEquals(
             listOf(ReadbackDifference.Mode(ExposureMode.AUTO), ReadbackDifference.Iso(800), ReadbackDifference.ExposureTime(20_000_000L),

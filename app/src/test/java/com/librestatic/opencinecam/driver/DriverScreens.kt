@@ -582,6 +582,22 @@ private val DriverRawVideoSettings = CameraSettings(histogramEnabled = true, raw
 fun CaptureRawVideo() = CaptureChrome(driverRawVideoState(), DriverRawVideoSettings)
 
 /**
+ * RAW video in MANUAL asking for ISO 126 while the camera reports 143, as the Razr's HAL floors it at
+ * 30 fps: after 700 ms the ISO slot reads "143*" and says "Camera uses ISO 143 (requested 126)" (its
+ * state description, its tooltip on long press, and under the value in the inspector rows).
+ */
+@Composable
+fun CaptureIsoFloor() = CaptureChrome(
+    driverRawVideoState().copy(requestedExposureMode = com.librestatic.opencinecam.camera.ExposureMode.MANUAL,
+        requestedIso = 126, sensitivityIso = 143, requestedExposureTimeNs = 16_666_667L, exposureTimeNs = 16_666_667L,
+        effectiveSettings = DriverIsoFloorSettings),
+    DriverIsoFloorSettings,
+)
+
+private val DriverIsoFloorSettings = DriverRawVideoSettings.copy(exposure = com.librestatic.opencinecam.camera.ExposureSelection(
+    mode = com.librestatic.opencinecam.camera.ExposureMode.MANUAL, iso = 126, timeNs = 16_666_667L))
+
+/**
  * The same with every status fact: timecode, free space, time left and a 72 % battery (a
  * Robolectric shadow; the device reports none headless). On a narrow phone the status line splits
  * into two rows (`capture-status-line-top` / `-bottom`) instead of ending in an ellipsis.

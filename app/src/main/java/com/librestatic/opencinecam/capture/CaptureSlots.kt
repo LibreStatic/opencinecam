@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
@@ -35,6 +36,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.platform.testTag
@@ -149,7 +151,9 @@ internal fun SlotUnavailableReason.textRes(): Int = when (this) {
 
 /**
  * One slot as drawn: [label] is the short cell title ("ISO"), [name] the spoken and tooltip name,
- * [detail] an optional second value (the focus distance, "HS" in a high-speed session).
+ * [detail] an optional second value (the focus distance, "HS" in a high-speed session), [note] a
+ * disclosure about the value ("Camera uses ISO 143 (requested 126)"): spoken, shown in the tooltip
+ * and under the value in the inspector rows, never in the compact strip's label.
  */
 internal data class CaptureSlotModel(
     val slot: CaptureSlot,
@@ -159,6 +163,7 @@ internal data class CaptureSlotModel(
     val detail: String? = null,
     val unavailableReason: String? = null,
     val shortcut: ShortcutAction? = null,
+    val note: String? = null,
 )
 
 private val SlotShape = RoundedCornerShape(10.dp)
@@ -262,7 +267,7 @@ private fun SlotCell(
         active -> colors.primary
         else -> colors.onSurface
     }
-    CaptureTooltip(title, model.unavailableReason, modifier, tooltipState) {
+    CaptureTooltip(title, model.unavailableReason ?: model.note, modifier, tooltipState) {
         val cell = Modifier
             .combinedClickable(
                 role = Role.Button,
@@ -272,7 +277,7 @@ private fun SlotCell(
                 },
                 onLongClick = { scope.launch { tooltipState.show() } },
             )
-            .semantics { model.unavailableReason?.let { stateDescription = it } }
+            .semantics { (model.unavailableReason ?: model.note)?.let { stateDescription = it } }
             .testTag("capture-slot-${model.slot.name.lowercase()}")
         if (stacked) Column(
             cell.fillMaxSize().padding(horizontal = 2.dp, vertical = 4.dp),
@@ -296,6 +301,11 @@ private fun SlotCell(
             Column(horizontalAlignment = Alignment.End) {
                 SlotValue(model.value, valueColor, TextAlign.End)
                 model.detail?.let { Text(it, color = labelColor, fontSize = 12.sp, maxLines = 1) }
+                // Narrow enough to wrap rather than squeeze the name; the cell's state description already speaks it.
+                model.note?.let {
+                    Text(it, Modifier.widthIn(max = 150.dp).clearAndSetSemantics {}, color = labelColor, fontSize = 12.sp,
+                        lineHeight = 14.sp, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.End)
+                }
             }
         }
     }
