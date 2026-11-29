@@ -1326,6 +1326,7 @@ private fun captureSlotModels(state: CameraUiState, mode: CaptureMode, projectRa
     val manualIso = exposureCaps?.let { it.supports(ExposureMode.MANUAL) || it.supports(ExposureMode.ISO_PRIORITY) } == true
     val manualShutter = exposureCaps?.let { it.supports(ExposureMode.MANUAL) || it.supports(ExposureMode.SHUTTER_PRIORITY) } == true
     val auto = stringResource(R.string.auto_value)
+    val isoNote = isoSubstitutionNote(state.requestedIso.takeUnless { highSpeed }, state.sensitivityIso)
     return captureSlots(mode, highSpeed).map { slot ->
         val reason = captureSlotUnavailableReason(slot, state.descriptor != null, highSpeed, manualIso, manualShutter,
             state.aeCompensationSupported, resolutionChoices = rawOrResolutionChoiceCount(state, mode, projectRate),
@@ -1344,7 +1345,7 @@ private fun captureSlotModels(state: CameraUiState, mode: CaptureMode, projectRa
                         !state.exposureControlUnavailable
                 }?.let { "${it.angleTenths / 10.0}°${if (state.exposureClamped) "*" else ""}" }
                     ?: state.exposureTimeNs?.let(::formatShutter) ?: auto
-                CaptureSlot.ISO -> state.sensitivityIso?.toString() ?: auto
+                CaptureSlot.ISO -> state.sensitivityIso?.let { "$it${if (isoNote != null) "*" else ""}" } ?: auto
                 CaptureSlot.EV -> if (highSpeed) "0" else formatEv(state.aeCompensationEv)
                 CaptureSlot.WB -> state.requestedWhiteBalance.label()
                 CaptureSlot.FOCUS -> state.focusDistanceDiopters?.let(::formatDiopters) ?: auto
@@ -1363,8 +1364,33 @@ private fun captureSlotModels(state: CameraUiState, mode: CaptureMode, projectRa
             detail = detail,
             unavailableReason = reason?.let { stringResource(it.textRes()) },
             shortcut = if (slot == CaptureSlot.FOCUS) ShortcutAction.FOCUS else null,
+            note = if (slot == CaptureSlot.ISO && reason == null) isoNote else null,
         )
     }
+}
+
+/** How long the camera must keep reporting another ISO before the slot says so: a new request takes a few frames to land. */
+private const val ISO_SUBSTITUTION_DISCLOSE_MS = 700L
+
+/**
+ * "Camera uses ISO 143 (requested 126)" once the camera has kept [reported] away from [requested]
+ * for [ISO_SUBSTITUTION_DISCLOSE_MS] (a HAL that floors sensitivity above its advertised minimum),
+ * else null. It clears at once when the two agree again or the request changes.
+ */
+@Composable
+private fun isoSubstitutionNote(requested: Int?, reported: Int?): String? {
+    val differs = isoSubstitution(requested, reported) != null
+    var held by remember(requested) { mutableStateOf(false) }
+    LaunchedEffect(requested, differs) {
+        held = false
+        if (differs) {
+            delay(ISO_SUBSTITUTION_DISCLOSE_MS)
+            held = true
+        }
+    }
+    return if (held && differs && requested != null && reported != null) {
+        stringResource(R.string.capture_slot_iso_substituted, reported, requested)
+    } else null
 }
 
 @Preview(name = "Capture slots · stacked deck", widthDp = 600, heightDp = 160, showBackground = true, backgroundColor = 0xFF0B0D0E)

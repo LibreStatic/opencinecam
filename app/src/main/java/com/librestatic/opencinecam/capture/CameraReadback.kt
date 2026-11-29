@@ -57,6 +57,13 @@ private const val FPS_TOLERANCE = 0.05
 internal fun isoWithinTolerance(requested: Int, reported: Int): Boolean =
     abs(reported - requested) <= maxOf(ISO_TOLERANCE_MIN.toDouble(), requested * ISO_TOLERANCE)
 
+/**
+ * The requested ISO when the camera reports another one beyond [isoWithinTolerance] (a HAL that floors
+ * sensitivity above its advertised minimum, e.g. 126 → 143), else null.
+ */
+internal fun isoSubstitution(requested: Int?, reported: Int?): Int? =
+    if (requested != null && reported != null && !isoWithinTolerance(requested, reported)) requested else null
+
 internal fun antibandingOf(code: Int?): Antibanding? = when (code) {
     CaptureRequest.CONTROL_AE_ANTIBANDING_MODE_AUTO -> Antibanding.AUTO
     CaptureRequest.CONTROL_AE_ANTIBANDING_MODE_OFF -> Antibanding.OFF
