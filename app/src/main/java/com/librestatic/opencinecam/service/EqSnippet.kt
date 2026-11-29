@@ -4,6 +4,7 @@
 package com.librestatic.opencinecam.service
 
 import com.librestatic.opencinecam.camera.PcmMeterEncoding
+import com.librestatic.opencinecam.media.audio.PcmInputPath
 import java.nio.ByteBuffer
 
 /** The longest snippet the equaliser editor keeps; it lives in memory only and is never written anywhere. */
@@ -32,13 +33,17 @@ data class EqAuditionState(
 
 enum class EqAuditionPhase { IDLE, RECORDING, PLAYING }
 
-/** Interleaved little-endian PCM as the preview monitor read it, before the equaliser. Never changed once built. */
+/**
+ * Interleaved little-endian PCM as the preview monitor read it, before the equaliser. Never changed once built.
+ * [path] is the input it came from: a bundled reference curve only applies to the low-latency input.
+ */
 internal class EqSnippet(
     val pcm: ByteArray,
     val byteCount: Int,
     val encoding: PcmMeterEncoding,
     val sampleRateHz: Int,
     val channels: Int,
+    val path: PcmInputPath,
 ) {
     val frameBytes: Int = encoding.bytesPerSample * channels
     val frames: Int = byteCount / frameBytes
@@ -60,6 +65,7 @@ internal class EqSnippetRecorder(
     val encoding: PcmMeterEncoding,
     val sampleRateHz: Int,
     val channels: Int,
+    val path: PcmInputPath,
     maxMs: Int = EQ_SNIPPET_MAX_MS,
     private val minMs: Int = EQ_SNIPPET_MIN_MS,
     progressIntervalMs: Int = EQ_SNIPPET_PROGRESS_MS,
@@ -107,7 +113,7 @@ internal class EqSnippetRecorder(
         finished = true
         val length = written
         return if (length == 0 || millis(length / frameBytes) < minMs) null
-        else EqSnippet(pcm, length, encoding, sampleRateHz, channels)
+        else EqSnippet(pcm, length, encoding, sampleRateHz, channels, path)
     }
 
     private fun millis(frames: Int): Int = (frames.toLong() * 1_000L / sampleRateHz).toInt()
@@ -118,6 +124,7 @@ internal interface EqSnippetSource {
     val snippetEncoding: PcmMeterEncoding
     val snippetSampleRateHz: Int
     val snippetChannels: Int
+    val snippetPath: PcmInputPath
     /** Fed the raw PCM of each buffer the monitor reads, before its equaliser, while set. */
     var snippetTap: EqSnippetRecorder?
 }
