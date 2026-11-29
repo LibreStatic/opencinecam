@@ -19,6 +19,7 @@
     <string name="capture_slot_reason_high_speed">Le cadenze elevate lo impostano automaticamente.</string>
     <string name="capture_slot_reason_no_manual">Questa fotocamera non offre l\'esposizione manuale.</string>
     <string name="capture_slot_reason_no_ev">Questa fotocamera non offre la compensazione dell\'esposizione.</string>
+    <string name="capture_slot_iso_substituted">La fotocamera usa ISO %1$d (richiesto: %2$d)</string>
     <string name="capture_mode_button">Modalità: %1$s</string>
     <string name="capture_scopes_short">Scope</string>
     <string name="capture_scopes_toggle">Mostra scope</string>
