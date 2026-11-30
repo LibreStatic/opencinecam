@@ -2,10 +2,12 @@
 package com.librestatic.opencinecam.service
 
 import com.librestatic.opencinecam.camera.DigitalRecordingGain
+import com.librestatic.opencinecam.camera.BUNDLED_EQ_PROFILE_ID_PREFIX
 import com.librestatic.opencinecam.camera.EqCurve
 import com.librestatic.opencinecam.camera.PcmMeterEncoding
 import java.nio.ByteBuffer
 import kotlinx.coroutines.flow.MutableStateFlow
+import com.librestatic.opencinecam.media.audio.PcmInputPath
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -14,6 +16,7 @@ class EqAuditionTest {
         override val snippetEncoding = PcmMeterEncoding.PCM_16
         override val snippetSampleRateHz = 8_000
         override val snippetChannels = 1
+        override var snippetPath = PcmInputPath.AUDIO_RECORD
         override var snippetTap: EqSnippetRecorder? = null
         fun feed(ms: Int) = snippetTap!!.append(ByteBuffer.allocateDirect(ms * 16), ms * 16)
     }
@@ -28,6 +31,7 @@ class EqAuditionTest {
     }
 
     private class Harness {
+        val startedPaths = mutableListOf<PcmInputPath>()
         val state = MutableStateFlow(EqAuditionState())
         val posted = ArrayDeque<Runnable>()
         var allowed = true
@@ -48,6 +52,7 @@ class EqAuditionTest {
             override fun restartMonitor() { monitorRestarts++ }
             override fun startPlayer(snippet: EqSnippet, onProgress: () -> Unit, onFailure: (Throwable) -> Unit): EqSnippetPlayback {
                 if (failPlayer) error("no track")
+                startedPaths += snippet.path
                 playerProgress = onProgress
                 playerFailure = onFailure
                 return FakePlayback().also { players += it }
@@ -117,7 +122,7 @@ class EqAuditionTest {
         assertEquals(1, harness.monitorStops)
         assertEquals(EqAuditionState(phase = EqAuditionPhase.PLAYING, snippetMs = 1_000), harness.state.value)
         val curve = EqCurve(trimDb = -3.0)
-        harness.audition.updatePlayback(curve, DigitalRecordingGain(true, 4))
+        harness.audition.updatePlayback(curve, null, DigitalRecordingGain(true, 4))
         assertEquals(curve, harness.players.single().adoptedCurve)
         assertEquals(DigitalRecordingGain(true, 4), harness.players.single().adoptedGain)
         harness.audition.stopPlayback()
@@ -230,5 +235,26 @@ class EqAuditionTest {
         harness.audition.discard()
         assertNull(monitor.snippetTap)
         assertEquals(EqAuditionState(), harness.state.value)
+    }
+
+    @Test fun aBundledCurveReachesOnlyASnippetFromTheLowLatencyInput() {
+        val reference = EqCurve(trimDb = -2.0)
+        val bundled = "${BUNDLED_EQ_PROFILE_ID_PREFIX}razr"
+        val standard = Harness()
+        standard.record(1_000)
+        standard.audition.play()
+        assertEquals(listOf(PcmInputPath.AUDIO_RECORD), standard.startedPaths)
+        standard.audition.updatePlayback(reference, bundled, DigitalRecordingGain(true, 0))
+        assertEquals(EqCurve(), standard.players.single().adoptedCurve)
+        standard.audition.updatePlayback(reference, "user-1", DigitalRecordingGain(true, 0))
+        assertEquals(reference, standard.players.single().adoptedCurve)
+
+        val lowLatency = Harness()
+        lowLatency.monitor!!.snippetPath = PcmInputPath.AAUDIO_LOW_LATENCY
+        lowLatency.record(1_000)
+        lowLatency.audition.play()
+        assertEquals(listOf(PcmInputPath.AAUDIO_LOW_LATENCY), lowLatency.startedPaths)
+        lowLatency.audition.updatePlayback(reference, bundled, DigitalRecordingGain(true, 0))
+        assertEquals(reference, lowLatency.players.single().adoptedCurve)
     }
 }

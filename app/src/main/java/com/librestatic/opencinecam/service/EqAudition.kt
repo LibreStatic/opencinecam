@@ -5,6 +5,8 @@ package com.librestatic.opencinecam.service
 
 import com.librestatic.opencinecam.camera.DigitalRecordingGain
 import com.librestatic.opencinecam.camera.EqCurve
+import com.librestatic.opencinecam.camera.appliedEqCurve
+import com.librestatic.opencinecam.media.audio.PcmInputPath
 import kotlinx.coroutines.flow.MutableStateFlow
 
 /**
@@ -41,6 +43,8 @@ internal class EqAudition(
     private var recordingPending = false
     private var snippet: EqSnippet? = null
     private var player: EqSnippetPlayback? = null
+    /** The input of the snippet [player] loops. */
+    private var playingPath: PcmInputPath? = null
 
     /** The preview monitor must not run while the snippet plays. */
     val playing: Boolean get() = player != null
@@ -96,6 +100,7 @@ internal class EqAudition(
             return fail()
         }
         player = started
+        playingPath = kept.path
         publish(EqAuditionPhase.PLAYING)
     }
 
@@ -119,10 +124,14 @@ internal class EqAudition(
         publish(EqAuditionPhase.IDLE)
     }
 
-    /** The curve and gain the monitor would apply now; the playback adopts them at its next chunk. */
-    fun updatePlayback(curve: EqCurve, gain: DigitalRecordingGain) {
-        player?.setCurve(curve)
-        player?.setRecordingGain(gain)
+    /**
+     * The curve, its profile and the gain the monitor would apply now; the playback adopts them at its next chunk.
+     * The curve is the one the snippet's own input would apply ([appliedEqCurve]), as at the playback's start.
+     */
+    fun updatePlayback(curve: EqCurve, profileId: String?, gain: DigitalRecordingGain) {
+        val playing = player ?: return
+        playing.setCurve(appliedEqCurve(curve, profileId, playingPath ?: return))
+        playing.setRecordingGain(gain)
     }
 
     fun onMonitorStarted(source: EqSnippetSource) {
@@ -146,7 +155,7 @@ internal class EqAudition(
     private fun attach(source: EqSnippetSource) {
         var created: EqSnippetRecorder? = null
         created = try {
-            EqSnippetRecorder(source.snippetEncoding, source.snippetSampleRateHz, source.snippetChannels) { recordedMs, full ->
+            EqSnippetRecorder(source.snippetEncoding, source.snippetSampleRateHz, source.snippetChannels, source.snippetPath) { recordedMs, full ->
                 post(Runnable { onRecorderProgress(created, recordedMs, full) })
             }
         } catch (_: Throwable) {
@@ -178,6 +187,7 @@ internal class EqAudition(
     private fun stopPlayback(restartMonitor: Boolean) {
         val current = player ?: return
         player = null
+        playingPath = null
         current.close()
         hooks.playbackStopped()
         publish(EqAuditionPhase.IDLE)

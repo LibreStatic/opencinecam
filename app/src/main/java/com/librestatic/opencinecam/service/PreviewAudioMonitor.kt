@@ -81,6 +81,7 @@ internal class PreviewAudioMonitor private constructor(
     override val snippetEncoding get() = depth.toMeterEncoding()
     override val snippetSampleRateHz get() = input.sampleRateHz
     override val snippetChannels get() = channels
+    override val snippetPath get() = input.path
 
     private val lifecycle = PreviewAudioLifecycle(
         startNative = {
