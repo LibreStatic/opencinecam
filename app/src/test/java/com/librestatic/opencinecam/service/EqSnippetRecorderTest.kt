@@ -3,6 +3,7 @@ package com.librestatic.opencinecam.service
 
 import com.librestatic.opencinecam.camera.PcmMeterEncoding
 import java.nio.ByteBuffer
+import com.librestatic.opencinecam.media.audio.PcmInputPath
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -14,7 +15,7 @@ class EqSnippetRecorderTest {
     @Test fun stopsAtTheCapAndReportsFullOnce() {
         val reports = mutableListOf<Pair<Int, Boolean>>()
         // 8 kHz mono 16-bit for 1 s: 16000 bytes.
-        val recorder = EqSnippetRecorder(PcmMeterEncoding.PCM_16, 8_000, 1, maxMs = 1_000) { ms, full -> reports += ms to full }
+        val recorder = EqSnippetRecorder(PcmMeterEncoding.PCM_16, 8_000, 1, PcmInputPath.AUDIO_RECORD, maxMs = 1_000) { ms, full -> reports += ms to full }
         repeat(5) { recorder.append(buffer(6_400), 6_400) }
         assertEquals(1, reports.count { it.second })
         assertEquals(1_000 to true, reports.last())
@@ -26,21 +27,21 @@ class EqSnippetRecorderTest {
 
     @Test fun reportsProgressAtItsInterval() {
         val reports = mutableListOf<Int>()
-        val recorder = EqSnippetRecorder(PcmMeterEncoding.PCM_16, 8_000, 1, maxMs = 2_000, progressIntervalMs = 200) { ms, _ -> reports += ms }
+        val recorder = EqSnippetRecorder(PcmMeterEncoding.PCM_16, 8_000, 1, PcmInputPath.AUDIO_RECORD, maxMs = 2_000, progressIntervalMs = 200) { ms, _ -> reports += ms }
         // 40 ms buffers: 640 bytes.
         repeat(25) { recorder.append(buffer(640), 640) }
         assertEquals(listOf(200, 400, 600, 800, 1_000), reports)
     }
 
     @Test fun discardsASnippetShorterThanHalfASecond() {
-        val recorder = EqSnippetRecorder(PcmMeterEncoding.PCM_16, 8_000, 1) { _, _ -> }
+        val recorder = EqSnippetRecorder(PcmMeterEncoding.PCM_16, 8_000, 1, PcmInputPath.AUDIO_RECORD) { _, _ -> }
         recorder.append(buffer(7_984), 7_984) // 499 ms
         assertNull(recorder.finish())
-        assertNull(EqSnippetRecorder(PcmMeterEncoding.PCM_16, 8_000, 1) { _, _ -> }.finish())
+        assertNull(EqSnippetRecorder(PcmMeterEncoding.PCM_16, 8_000, 1, PcmInputPath.AUDIO_RECORD) { _, _ -> }.finish())
     }
 
     @Test fun keepsTheMonitorFormat() {
-        val recorder = EqSnippetRecorder(PcmMeterEncoding.PCM_24, 48_000, 2) { _, _ -> }
+        val recorder = EqSnippetRecorder(PcmMeterEncoding.PCM_24, 48_000, 2, PcmInputPath.AUDIO_RECORD) { _, _ -> }
         recorder.append(buffer(48_000 * 6), 48_000 * 6)
         val snippet = recorder.finish()!!
         assertEquals(PcmMeterEncoding.PCM_24, snippet.encoding)
@@ -50,7 +51,7 @@ class EqSnippetRecorderTest {
     }
 
     @Test fun neverStoresAPartialFrameAndLeavesTheBufferAlone() {
-        val recorder = EqSnippetRecorder(PcmMeterEncoding.PCM_16, 8_000, 2, minMs = 0) { _, _ -> }
+        val recorder = EqSnippetRecorder(PcmMeterEncoding.PCM_16, 8_000, 2, PcmInputPath.AUDIO_RECORD, minMs = 0) { _, _ -> }
         val first = buffer(4_002).apply { position(3) }
         recorder.append(first, 4_002)
         assertEquals(3, first.position())
@@ -64,7 +65,7 @@ class EqSnippetRecorderTest {
     }
 
     @Test fun ignoresBuffersAfterItFinishes() {
-        val recorder = EqSnippetRecorder(PcmMeterEncoding.PCM_16, 8_000, 1) { _, _ -> }
+        val recorder = EqSnippetRecorder(PcmMeterEncoding.PCM_16, 8_000, 1, PcmInputPath.AUDIO_RECORD) { _, _ -> }
         recorder.append(buffer(16_000), 16_000)
         val snippet = recorder.finish()!!
         val before = snippet.pcm.copyOf(snippet.byteCount)

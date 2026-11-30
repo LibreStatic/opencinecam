@@ -15,6 +15,7 @@ import kotlin.math.abs
 import kotlin.math.pow
 import kotlin.math.roundToInt
 import kotlin.math.sin
+import com.librestatic.opencinecam.media.audio.PcmInputPath
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -36,7 +37,7 @@ class EqSnippetChunkProcessorTest {
     private fun pcm16Snippet(values: IntArray, rate: Int = 8_000, channels: Int = 1): EqSnippet {
         val bytes = ByteBuffer.allocate(values.size * 2).order(ByteOrder.LITTLE_ENDIAN)
         values.forEach { bytes.putShort(it.toShort()) }
-        return EqSnippet(bytes.array(), values.size * 2, PcmMeterEncoding.PCM_16, rate, channels)
+        return EqSnippet(bytes.array(), values.size * 2, PcmMeterEncoding.PCM_16, rate, channels, PcmInputPath.AUDIO_RECORD)
     }
 
     private fun tone(frames: Int, rate: Int, amplitude: Double = 8_000.0, hz: Double = 440.0) =
@@ -129,7 +130,7 @@ class EqSnippetChunkProcessorTest {
         val frames = 4_000
         val bytes = ByteBuffer.allocate(frames * 8).order(ByteOrder.LITTLE_ENDIAN)
         repeat(frames) { bytes.putFloat(0.5f); bytes.putFloat(-0.25f) }
-        val snippet = EqSnippet(bytes.array(), frames * 8, PcmMeterEncoding.PCM_FLOAT, 8_000, 2)
+        val snippet = EqSnippet(bytes.array(), frames * 8, PcmMeterEncoding.PCM_FLOAT, 8_000, 2, PcmInputPath.AUDIO_RECORD)
         val output = Collected()
         run(EqSnippetChunkProcessor(snippet, EqCurve(), DigitalRecordingGain(), output, seamFadeMs = 0), 2)
         assertEquals(1_280, output.samples.size)

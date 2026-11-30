@@ -7,6 +7,7 @@ import com.librestatic.opencinecam.settings.appliedAudioEqCurve
 import com.librestatic.opencinecam.settings.appliedAudioEqProfileId
 import com.librestatic.opencinecam.camera.StillPhotoFormat
 import com.librestatic.opencinecam.camera.TimelapseCapture
+import com.librestatic.opencinecam.camera.appliedEqCurve
 
 import com.librestatic.opencinecam.settings.fpsLockActive
 import com.librestatic.opencinecam.settings.lowLightFpsActive
@@ -277,7 +278,7 @@ class CaptureService : Service() {
             // The playback is the level producer now: its meters latch the clip as the monitor's would.
             val onLevel = newAudioLevelConsumer()
             val applied = cameraState.value.audioCapabilities?.let(settings::normalizedFor) ?: settings
-            return EqSnippetPlayer(snippet, applied.appliedAudioEqCurve, applied.audioRecordingGain,
+            return EqSnippetPlayer(snippet, appliedEqCurve(applied.appliedAudioEqCurve, applied.audioEqProfileId, snippet.path), applied.audioRecordingGain,
                 newAudioSpectrumConsumer(audioLevelEpoch.get()), onLevel, onProgress, onFailure).also { it.start() }
         }
         override fun playbackStopped() {
@@ -2243,7 +2244,7 @@ class CaptureService : Service() {
                     }
                 // The snippet plays through the curve being edited, live, with the gain the monitor would apply.
                 (cameraState.value.audioCapabilities?.let(settings::normalizedFor) ?: settings).let { applied ->
-                    eqSnippetAudition.updatePlayback(applied.appliedAudioEqCurve, applied.audioRecordingGain)
+                    eqSnippetAudition.updatePlayback(applied.appliedAudioEqCurve, applied.audioEqProfileId, applied.audioRecordingGain)
                 }
             }
         }
