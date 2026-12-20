@@ -14,6 +14,22 @@ object RecordingDataRate {
     fun recorderVideoBps(videoBitrate: Int, targetFps: Int): Int =
         (videoBitrate.toLong() * targetFps / REFERENCE_FPS).coerceIn(8_000_000L, 200_000_000L).toInt()
 
+    /**
+     * The bitrate MediaRecorder is programmed with. It spreads that bitrate over the rate the file
+     * plays at, so a slow-motion take (captured at [captureFps], played at [playbackFps]) gets
+     * [recorderVideoBps] scaled by playback over capture. Each frame then gets the same share as in a
+     * real-time take at the capture rate, and the file grows per second of capture at
+     * [recorderVideoBps], as the storage preflight projects. Programming [recorderVideoBps] itself
+     * gave each slow-motion frame eight times the bits at 240 fps, more than the hardware encoder
+     * could code, so it dropped about half the frames.
+     */
+    fun recorderEncodingBps(videoBitrate: Int, captureFps: Int, playbackFps: Int): Int {
+        require(captureFps > 0 && playbackFps > 0) { "frame rates must be positive" }
+        val captureRate = recorderVideoBps(videoBitrate, captureFps).toLong()
+        if (playbackFps >= captureFps) return captureRate.toInt()
+        return (captureRate * playbackFps / captureFps).toInt()
+    }
+
     /** GPU path (SDR, LOG, HLG, time-lapse): scaled by the encoder rate, clamped to 12-200 Mbps. */
     fun gpuVideoBps(videoBitrate: Int, encoderRate: Int): Int =
         (videoBitrate.toLong() * encoderRate / REFERENCE_FPS).coerceIn(12_000_000L, 200_000_000L).toInt()

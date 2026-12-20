@@ -13,6 +13,16 @@ class RecordingDataRateTest {
         assertEquals(200_000_000, RecordingDataRate.recorderVideoBps(100_000_000, 240))
     }
 
+    @Test fun slowMotionRecorderBitrateKeepsTheCaptureRatePerFrameShare() {
+        // Real time: the file plays at the capture rate, so the bitrate is the recorder rate.
+        assertEquals(160_000_000, RecordingDataRate.recorderEncodingBps(20_000_000, 240, 240))
+        // 240 fps played at 30: MediaRecorder spreads the bitrate over 30 fps, so an eighth.
+        assertEquals(20_000_000, RecordingDataRate.recorderEncodingBps(20_000_000, 240, 30))
+        assertEquals(20_000_000, RecordingDataRate.recorderEncodingBps(20_000_000, 120, 30))
+        // The 200 Mbps clamp applies to the capture-time rate before the scaling.
+        assertEquals(25_000_000, RecordingDataRate.recorderEncodingBps(40_000_000, 240, 30))
+    }
+
     @Test fun gpuPathScalesByEncoderRateAndClampsAt12Mbps() {
         assertEquals(40_000_000, RecordingDataRate.gpuVideoBps(20_000_000, 60))
         assertEquals(12_000_000, RecordingDataRate.gpuVideoBps(8_000_000, 30))
