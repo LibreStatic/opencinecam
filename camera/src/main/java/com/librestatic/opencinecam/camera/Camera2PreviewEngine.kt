@@ -2671,7 +2671,7 @@ class Camera2PreviewEngine(
                     setVideoSize(size.width, size.height)
                     setVideoFrameRate(outputFrameRate ?: requestedTargetFps)
                     captureRate?.let { setCaptureRate(it) }
-                    setVideoEncodingBitRate(RecordingDataRate.recorderVideoBps(videoBitrate, requestedTargetFps))
+                    setVideoEncodingBitRate(RecordingDataRate.recorderEncodingBps(videoBitrate, requestedTargetFps, outputFrameRate ?: requestedTargetFps))
                     // The encoder receives raw sensor frames here (no GPU pass bakes rotation into
                     // pixels), so the container carries the whole content rotation.
                     setOrientationHint(recordingGeometry?.containerRotationDegrees ?: jpegOrientation(descriptor))
