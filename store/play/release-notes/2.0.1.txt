@@ -1,0 +1,96 @@
+<en-US>
+OpenCineCam 2.0.1:
+- Gallery opens your takes again
+- Video takes record gyroscope data for stabilisation in Gyroflow
+- RAW video: custom crop and a shorter qualification
+- Slow motion at 240 fps keeps every frame
+- Photo resolution is remembered
+- The camera reopens by itself if it stops responding
+- RAW takes keep their zoom and white balance
+- Notice when the camera uses another ISO
+Report problems at github.com/LibreStatic/opencinecam/issues
+</en-US>
+<es-419>
+OpenCineCam 2.0.1:
+- La galería vuelve a abrir tus tomas
+- Las tomas de video graban el giroscopio para estabilizar en Gyroflow
+- Video RAW: recorte personalizado y calificación más corta
+- La cámara lenta a 240 fps conserva todos los fotogramas
+- Se recuerda la resolución de foto
+- La cámara se reabre sola si deja de responder
+- Las tomas RAW mantienen el zoom y el balance de blancos
+- Aviso cuando la cámara usa otro ISO
+Problemas: github.com/LibreStatic/opencinecam/issues
+</es-419>
+<es-ES>
+OpenCineCam 2.0.1:
+- La galería vuelve a abrir tus tomas
+- Las tomas de vídeo graban el giroscopio para estabilizar en Gyroflow
+- Vídeo RAW: recorte personalizado y calificación más corta
+- La cámara lenta a 240 fps conserva todos los fotogramas
+- Se recuerda la resolución de foto
+- La cámara se reabre sola si deja de responder
+- Las tomas RAW mantienen el zoom y el balance de blancos
+- Aviso cuando la cámara usa otro ISO
+Problemas: github.com/LibreStatic/opencinecam/issues
+</es-ES>
+<pt-BR>
+OpenCineCam 2.0.1:
+- A galeria volta a abrir suas tomadas
+- Os vídeos gravam o giroscópio para estabilizar no Gyroflow
+- Vídeo RAW: recorte personalizado e qualificação mais curta
+- Câmera lenta a 240 fps mantém todos os quadros
+- A resolução de foto é lembrada
+- A câmera reabre sozinha se parar de responder
+- Tomadas RAW mantêm o zoom e o balanço de branco
+- Aviso quando a câmera usa outro ISO
+Problemas: github.com/LibreStatic/opencinecam/issues
+</pt-BR>
+<pt-PT>
+OpenCineCam 2.0.1:
+- A galeria volta a abrir os seus takes
+- Os vídeos gravam o giroscópio para estabilizar no Gyroflow
+- Vídeo RAW: recorte personalizado e qualificação mais curta
+- Câmara lenta a 240 fps mantém todos os fotogramas
+- A resolução de fotografia é recordada
+- A câmara reabre sozinha se deixar de responder
+- Takes RAW mantêm o zoom e o equilíbrio de brancos
+- Aviso quando a câmara usa outro ISO
+Problemas: github.com/LibreStatic/opencinecam/issues
+</pt-PT>
+<fr-FR>
+OpenCineCam 2.0.1 :
+- La galerie ouvre à nouveau vos prises
+- Les vidéos enregistrent le gyroscope pour stabiliser dans Gyroflow
+- Vidéo RAW : recadrage personnalisé et qualification plus courte
+- Le ralenti à 240 i/s garde toutes les images
+- La résolution photo est mémorisée
+- La caméra se rouvre seule si elle ne répond plus
+- Les prises RAW gardent leur zoom et leur balance des blancs
+- Avis quand la caméra utilise un autre ISO
+Problèmes : github.com/LibreStatic/opencinecam/issues
+</fr-FR>
+<de-DE>
+OpenCineCam 2.0.1:
+- Die Galerie öffnet Ihre Takes wieder
+- Videos zeichnen das Gyroskop zur Stabilisierung in Gyroflow auf
+- RAW-Video: eigener Ausschnitt und kürzere Qualifizierung
+- Zeitlupe mit 240 fps behält jedes Bild
+- Die Fotoauflösung bleibt gespeichert
+- Die Kamera öffnet sich selbst neu, wenn sie nicht reagiert
+- RAW-Takes behalten Zoom und Weißabgleich
+- Hinweis, wenn die Kamera einen anderen ISO-Wert nutzt
+Probleme: github.com/LibreStatic/opencinecam/issues
+</de-DE>
+<it-IT>
+OpenCineCam 2.0.1:
+- La galleria apre di nuovo le tue riprese
+- I video registrano il giroscopio per stabilizzare in Gyroflow
+- Video RAW: ritaglio personalizzato e qualificazione più breve
+- Il rallentatore a 240 fps conserva ogni fotogramma
+- La risoluzione foto viene ricordata
+- La fotocamera si riapre da sola se smette di rispondere
+- Le riprese RAW mantengono zoom e bilanciamento del bianco
+- Avviso quando la fotocamera usa un altro ISO
+Problemi: github.com/LibreStatic/opencinecam/issues
+</it-IT>
