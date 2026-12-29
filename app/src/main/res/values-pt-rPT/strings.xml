@@ -12,7 +12,7 @@
     <string name="about_back">Voltar às Definições</string>
     <string name="about_version">Versão %1$s</string>
     <string name="about_description">Uma câmara de cinema honesta quanto às suas capacidades, criada com APIs públicas do Android.</string>
-    <string name="about_developed_by">Desenvolvido pelos colaboradores do OpenCineCam</string>
+    <string name="about_developed_by">Desenvolvido pelos colaboradores da LibreStatic</string>
     <string name="about_privacy">Apenas local · sem contas · sem nuvem · sem telemetria</string>
     <string name="about_website">Site do projeto</string>
     <string name="about_source_code">Código-fonte</string>

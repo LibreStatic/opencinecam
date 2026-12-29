@@ -2,7 +2,7 @@
 """Compare two release artifacts without exposing signing material."""
 
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 OpenCineCam contributors
+# Copyright 2026 LibreStatic contributors
 
 from __future__ import annotations
 

@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any
 
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 OpenCineCam contributors
+# Copyright 2026 LibreStatic contributors
 
 
 TYPE_SIZES = {1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 7: 1, 9: 4, 10: 8}

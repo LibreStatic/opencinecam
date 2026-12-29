@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-<!-- Copyright 2026 OpenCineCam contributors -->
+<!-- Copyright 2026 LibreStatic contributors -->
 <resources>
     <!-- Window colours before Compose draws: the Cine graphite and the Material You baseline surface. -->
     <color name="window_cine">#FF0B0D0E</color>

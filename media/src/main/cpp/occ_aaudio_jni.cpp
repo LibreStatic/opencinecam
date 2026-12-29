@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: Apache-2.0 */
-/* Copyright 2026 OpenCineCam contributors */
+/* Copyright 2026 LibreStatic contributors */
 
 // JNI surface of libocc_aaudio.so, bound by
 // com.librestatic.opencinecam.media.audio.AAudioNative (PLAN-074 decision 4):

@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: Apache-2.0 */
-/* Copyright 2026 OpenCineCam contributors */
+/* Copyright 2026 LibreStatic contributors */
 
 #include "opencinecam/raw_codecs.h"
 

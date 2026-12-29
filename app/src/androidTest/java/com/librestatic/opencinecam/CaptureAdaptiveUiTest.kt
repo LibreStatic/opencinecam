@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: Apache-2.0 */
-/* Copyright 2026 OpenCineCam contributors */
+/* Copyright 2026 LibreStatic contributors */
 
 package com.librestatic.opencinecam
 
@@ -350,7 +350,7 @@ class CaptureAdaptiveUiTest {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         @Suppress("DEPRECATION")
         val version = context.packageManager.getPackageInfo(context.packageName, 0).versionName
-        composeRule.onNodeWithText("OpenCineCam contributors", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithText("LibreStatic contributors", substring = true).assertIsDisplayed()
         composeRule.onNodeWithText(context.getString(R.string.about_version, version)).assertIsDisplayed()
         composeRule.onNodeWithText(context.getString(R.string.about_source_code)).performClick()
         composeRule.runOnIdle {

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 OpenCineCam contributors
+# Copyright 2026 LibreStatic contributors
 
 # libocc_rawcodec.so: the RAW10 lossless codecs and CRC32C from native-pipeline/
 # behind a small JNI surface (NativeRawCodec, NativeCrc32c). The first JNI

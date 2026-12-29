@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-<!-- Copyright 2026 OpenCineCam contributors -->
+<!-- Copyright 2026 LibreStatic contributors -->
 <!--
   Launch logo: the launcher foreground scaled by 0.6 around the centre so it fits the splash icon
   mask. The ring is there from the first frame; the iris blades close in, the monitoring arcs trace

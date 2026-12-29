@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 OpenCineCam contributors
+# Copyright 2026 LibreStatic contributors
 
 # Every push to main builds a GitHub prerelease tagged v<versionName>+<versionCode>, where
 # versionCode = GITHUB_RUN_NUMBER + 100 (see app/build.gradle.kts). It carries the Play App Bundle

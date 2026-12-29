@@ -12,7 +12,7 @@
     <string name="about_back">Torna a Impostazioni</string>
     <string name="about_version">Versione %1$s</string>
     <string name="about_description">Una cinepresa onesta sulle proprie capacità, creata con le API pubbliche di Android.</string>
-    <string name="about_developed_by">Sviluppato dai collaboratori di OpenCineCam</string>
+    <string name="about_developed_by">Sviluppato dai collaboratori di LibreStatic</string>
     <string name="about_privacy">Solo locale · senza account · senza cloud · senza telemetria</string>
     <string name="about_website">Sito del progetto</string>
     <string name="about_source_code">Codice sorgente</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-<!-- Copyright 2026 OpenCineCam contributors -->
+<!-- Copyright 2026 LibreStatic contributors -->
 <resources>
     <!--
       The window background only shows before Compose draws its first frame (Compose then keeps it

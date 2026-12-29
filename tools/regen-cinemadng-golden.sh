@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 OpenCineCam contributors
+# Copyright 2026 LibreStatic contributors
 #
 # Regenerates the CinemaDNG golden fixtures (OCC-PLAN-071 §8) under
 # media/src/test/resources/ocraw/cinemadng/:

@@ -12,7 +12,7 @@
     <string name="about_back">Zurück zu den Einstellungen</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_description">Eine ehrliche Kinokamera, die ihre Fähigkeiten nicht beschönigt, gebaut mit öffentlichen Android-APIs.</string>
-    <string name="about_developed_by">Entwickelt von den Mitwirkenden von OpenCineCam</string>
+    <string name="about_developed_by">Entwickelt von den Mitwirkenden von LibreStatic</string>
     <string name="about_privacy">Nur lokal · keine Konten · keine Cloud · keine Telemetrie</string>
     <string name="about_website">Projekt-Website</string>
     <string name="about_source_code">Quellcode</string>

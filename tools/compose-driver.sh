@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 OpenCineCam contributors
+# Copyright 2026 LibreStatic contributors
 
 # Agent-facing front end for Compose Driver: renders one composable headlessly (Robolectric, no
 # emulator) and exposes its semantics tree, screenshots and input over HTTP. See AGENTS.md.

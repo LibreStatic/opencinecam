@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 OpenCineCam contributors
+# Copyright 2026 LibreStatic contributors
 #
 # Applied on top of detekt's default configuration (--build-upon-default-config).
 # detekt watches size, complexity and likely bugs; formatting is ktlint's job (.editorconfig).

@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: Apache-2.0 */
-/* Copyright 2026 OpenCineCam contributors */
+/* Copyright 2026 LibreStatic contributors */
 
 // Regenerates the encoded RAW frame fixtures used by tools/tests/test_ocraw_to_dng.py
 // with the reference codec in native-pipeline/src/raw_codecs.cpp. Each fixture is
