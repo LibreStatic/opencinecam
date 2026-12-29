@@ -6,7 +6,7 @@ The unit of work is a complete functional flow (for example "record to a USB dri
 
 **While implementing**
 
-- Compile and test only the code you touched (`:module:testDebugUnitTest --tests …`). Leave whole suites, `lint`, release builds, emulator passes, benchmarks and profile generation for later.
+- Compile and test only the code you touched (`:module:testDebugUnitTest --tests …`; `:core:model:test --tests …` for the JVM module). Leave whole suites, `lint`, release builds, emulator passes, benchmarks and profile generation for later.
 - Local builds use the Gradle daemon with `-Dorg.gradle.parallel=false --max-workers=2`, one build at a time under `flock ~/.cache/claude-tmp/opencinecam/gradle.lock` (create the folder if it is missing). Use `--rerun` only for a suspected flake or a stale result: an up-to-date test task is still valid evidence. Release scripts and the release gate keep `--no-daemon`.
 - Exception, never deferred: a change that can lose or corrupt takes, or that touches permissions or another security boundary, gets a targeted check as soon as it is written, on a device when the behavior depends on it.
 
@@ -38,7 +38,7 @@ Once per finished screen or flow, not after each edit (render earlier only when 
 3. inspect the screenshot visually;
 4. interact with it if the task involves states, menus, scrolling, dialogs, sheets, or navigation;
 5. correct obvious layout, clipping, hierarchy, contrast, or state issues together;
-6. render again only the screens those corrections changed.
+6. run `stop` and `start` so the server is rebuilt with those corrections (`reset` does not pick up code changes), then render again only the screens they changed.
 
 Do not claim a UI change looks correct without inspecting a rendered result when Compose Driver is available.
 
