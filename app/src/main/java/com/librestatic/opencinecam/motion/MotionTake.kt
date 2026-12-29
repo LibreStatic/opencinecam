@@ -154,7 +154,7 @@ internal data class MotionTakeSummary(
         "${result.magSamples} mag (${hz(result.measuredMagHz)} of ${hz(info.magMaxHz)}), " +
         "largest gyro gap ${result.largestGyroGapNs / 1_000L} us, rate scale ${"%.4f".format(java.util.Locale.ROOT, result.globalRateScale)}, " +
         "file ${result.fileStartUs}..${result.fileEndUs} us, ${if (synced) "synced" else if (estimated) "estimated" else "clock estimated"}, " +
-        "camm ${if (cammAppended) "$cammPackets packets at ${cammBinUs} us bins" else "none"}, " +
+        "camm ${if (cammAppended) "$cammPackets packets at $cammBinUs us bins" else "none"}, " +
         "gcsv ${if (gcsvAttached) "attached" else "not attached"}"
 
     private fun hz(value: Double?): String = value?.let { "%.1f Hz".format(java.util.Locale.ROOT, it) } ?: "? Hz"
