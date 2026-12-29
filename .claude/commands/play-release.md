@@ -23,7 +23,7 @@ swap the build of a release that Google has not approved yet. Any remaining word
 | CI version code | `GITHUB_RUN_NUMBER + 100` (`.github/workflows/play-prerelease.yml`) |
 | Release notes | `store/play/release-notes/<versionName>.txt`, one `<locale>…</locale>` block per folder in `store/play/listings/` |
 | Signed bundle | `tools/build-play-bundle.sh`, which uses the upload key from `~/.android/opencinecam/keystore.properties` |
-| CI gate | `./gradlew --no-daemon --dependency-verification=strict --console=plain lint test assembleDebug` and `python3 tools/validate_plan_system.py` |
+| CI gate | `./gradlew --no-daemon --dependency-verification=strict --console=plain lint test assembleDebug ktlintCheck`, `./tools/check_format.sh`, `python3 -m unittest discover -s tools/tests -p "test_*.py"` and `python3 tools/validate_plan_system.py` |
 
 ## Steps
 
