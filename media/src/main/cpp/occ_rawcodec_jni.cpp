@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: Apache-2.0 */
-/* Copyright 2026 OpenCineCam contributors */
+/* Copyright 2026 LibreStatic contributors */
 
 // JNI surface of libocc_rawcodec.so, bound by
 // com.librestatic.opencinecam.media.raw.RawCodecJni. Buffers cross as direct

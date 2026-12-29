@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: Apache-2.0 */
-/* Copyright 2026 OpenCineCam contributors */
+/* Copyright 2026 LibreStatic contributors */
 
 // CRC32C (Castagnoli, reflected polynomial 0x82F63B78), as OpenCine RAW chunks
 // use it. The value is the finished CRC: start with 0 and feed the previous

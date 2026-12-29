@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 OpenCineCam contributors
+# Copyright 2026 LibreStatic contributors
 """Convert the RAW frames of an OpenCine RAW v1 video take to per-frame DNGs.
 
 Dependency-free: only the standard library is required. When numpy imports,
@@ -46,7 +46,7 @@ writes the same log for ordinary video.
 """
 
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 OpenCineCam contributors
+# Copyright 2026 LibreStatic contributors
 
 from __future__ import annotations
 

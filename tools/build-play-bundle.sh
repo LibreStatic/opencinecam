@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 OpenCineCam contributors
+# Copyright 2026 LibreStatic contributors
 #
 # Builds the release App Bundle for Google Play and signs it with the Play upload key.
 # The upload key is separate from the GitHub/F-Droid release key (tools/build-verified-release.sh).

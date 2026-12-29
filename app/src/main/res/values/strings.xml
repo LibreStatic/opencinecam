@@ -12,7 +12,7 @@
     <string name="about_back">Back to Settings</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_description">A capability-honest cinematic camera built with public Android APIs.</string>
-    <string name="about_developed_by">Developed by OpenCineCam contributors</string>
+    <string name="about_developed_by">Developed by LibreStatic contributors</string>
     <string name="about_privacy">Local only · no accounts · no cloud · no telemetry</string>
     <string name="about_website">Project website</string>
     <string name="about_source_code">Source code</string>

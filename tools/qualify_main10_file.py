@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 OpenCineCam contributors
+# Copyright 2026 LibreStatic contributors
 
 
 def _result(status: str, reason_code: str, safe_message: str, **extra: Any) -> dict[str, Any]:

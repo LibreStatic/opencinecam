@@ -2,7 +2,7 @@
 """Generate a deterministic SPDX 2.3 inventory from a Gradle lockfile."""
 
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 OpenCineCam contributors
+# Copyright 2026 LibreStatic contributors
 
 from __future__ import annotations
 

@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: Apache-2.0 */
-/* Copyright 2026 OpenCineCam contributors */
+/* Copyright 2026 LibreStatic contributors */
 
 // Synthetic RAW10 frames shared by the codec test and the host benchmark.
 

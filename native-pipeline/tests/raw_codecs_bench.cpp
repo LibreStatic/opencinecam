@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: Apache-2.0 */
-/* Copyright 2026 OpenCineCam contributors */
+/* Copyright 2026 LibreStatic contributors */
 
 // Host benchmark (not a test): ratio and encode time of every codec option on a
 // synthetic 4080x3060 noisy Bayer frame. Usage: raw_codecs_bench [noise] [repeats]

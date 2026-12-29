@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: Apache-2.0 */
-/* Copyright 2026 OpenCineCam contributors */
+/* Copyright 2026 LibreStatic contributors */
 
 // Lossless codecs for Android RAW10 Bayer frames (OCC-PLAN-071, slice G).
 //

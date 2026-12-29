@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 OpenCineCam contributors
+# Copyright 2026 LibreStatic contributors
 
 # OpenCineCam native toolchain pins (validated locally).
 set(OPENCINECAM_NDK_VERSION "27.1.12297006" CACHE STRING "Pinned Android NDK")
