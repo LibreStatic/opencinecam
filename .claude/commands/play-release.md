@@ -56,13 +56,16 @@ swap the build of a release that Google has not approved yet. Any remaining word
      Say so in the report.
    - It needs one device or emulator on API 33 or newer; pick it with `ANDROID_SERIAL`. Check `free -h` before starting
      an emulator, and run nothing else heavy meanwhile. If none is available, stop and ask the user.
-   - Run `./gradlew :app:generateBaselineProfile`. Check that `baseline-prof.txt` and `startup-prof.txt` are not empty
+   - Generate from the release commit, never from a tree with unrelated changes. Create the clean worktree now:
+     `git worktree add --detach ~/.cache/claude-tmp/libremagic/release-wt main`. Never use /tmp or /dev/shm.
+   - Run `./gradlew :app:generateBaselineProfile` there. Check that `baseline-prof.txt` and `startup-prof.txt` are not empty
      and still name the startup, capture and gallery classes.
-   - Commit both alone: `chore(release): regenerate baseline profiles`.
+   - Copy both files to the same path in `main` and commit them alone: `chore(release): regenerate baseline profiles`.
+     Then restore them in the worktree (`git checkout -- app/src/main/generated/baselineProfiles`).
 
 4. **Local CI gate, before pushing.**
-   - Create a clean worktree:
-     `git worktree add --detach ~/.cache/claude-tmp/libremagic/release-wt main`. Never use /tmp or /dev/shm.
+   - Use the clean worktree from step 3b, moved to the current `main` (`git checkout --detach main`). If step 3b was
+     skipped, create it with the command given there.
    - Run the CI gate there with `--continue`, `JAVA_HOME=/usr/lib/jvm/java-17-openjdk`,
      `ANDROID_HOME=ANDROID_SDK_ROOT=$HOME/Android/Sdk`, and
      `GRADLE_OPTS="-Dorg.gradle.parallel=true -Dorg.gradle.workers.max=4 -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvm.options=-Xmx3g"`.
