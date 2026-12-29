@@ -25,8 +25,8 @@ android {
             ?: System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull()?.let {
                 it + (providers.gradleProperty("opencinecam.versionCodeOffset").orNull?.toInt() ?: 100)
             }
-            ?: 122
-        versionName = "2.0.1"
+            ?: 123
+        versionName = "2.0.2"
 
         ndk {
             abiFilters += listOf("arm64-v8a")
