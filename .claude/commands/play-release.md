@@ -50,6 +50,16 @@ swap the build of a release that Google has not approved yet. Any remaining word
    - Each block must stay at most 500 characters; check that with a script.
    - Commit: `docs(release): add <versionName> release notes`.
 
+3b. **Baseline profile.** Regenerate it once per release, before the gate.
+   - Skip it only when nothing under `app/src/main`, `camera/src/main`, `media/src/main`, `core/model/src/main` or
+     `baselineprofile/` and no dependency changed since the last commit to `app/src/main/generated/baselineProfiles/`.
+     Say so in the report.
+   - It needs one device or emulator on API 33 or newer; pick it with `ANDROID_SERIAL`. Check `free -h` before starting
+     an emulator, and run nothing else heavy meanwhile. If none is available, stop and ask the user.
+   - Run `./gradlew :app:generateBaselineProfile`. Check that `baseline-prof.txt` and `startup-prof.txt` are not empty
+     and still name the startup, capture and gallery classes.
+   - Commit both alone: `chore(release): regenerate baseline profiles`.
+
 4. **Local CI gate, before pushing.**
    - Create a clean worktree:
      `git worktree add --detach ~/.cache/claude-tmp/libremagic/release-wt main`. Never use /tmp or /dev/shm.
