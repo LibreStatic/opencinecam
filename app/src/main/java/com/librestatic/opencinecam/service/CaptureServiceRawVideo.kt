@@ -20,7 +20,6 @@ import com.librestatic.opencinecam.capture.RawVideoConfigKeys
 import com.librestatic.opencinecam.settings.captureFileStem
 import com.librestatic.opencinecam.settings.continuationFileStem
 import com.librestatic.opencinecam.capture.RawVideoConfigOption
-import com.librestatic.opencinecam.capture.RawVideoLeftOutOption
 import com.librestatic.opencinecam.capture.RawVideoCropUi
 import com.librestatic.opencinecam.rawvideo.RawVideoCrop
 import com.librestatic.opencinecam.capture.rawConfigLabelLocalized

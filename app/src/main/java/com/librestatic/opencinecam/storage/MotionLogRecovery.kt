@@ -62,6 +62,7 @@ internal class MotionRecoveryFiles(filesDir: File, cacheDir: File) {
     fun awaitsRender(takeId: String): Boolean = try {
         spoolOf(takeId).isFile && infoOf(takeId).isFile && rendered(takeId) == null && spoolOf(takeId).absolutePath !in attempted
     } catch (problem: Exception) {
+        Log.w(TAG, "Take $takeId: could not check for a waiting motion spool", problem)
         false
     }
 
