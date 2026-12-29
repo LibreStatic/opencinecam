@@ -1,0 +1,40 @@
+<en-US>
+OpenCineCam 2.0.2:
+- The About screen and the copyright notices now name the LibreStatic contributors
+Report problems at github.com/LibreStatic/opencinecam/issues
+</en-US>
+<es-419>
+OpenCineCam 2.0.2:
+- La pantalla Acerca de y los avisos de copyright ahora nombran a los contribuidores de LibreStatic
+Problemas: github.com/LibreStatic/opencinecam/issues
+</es-419>
+<es-ES>
+OpenCineCam 2.0.2:
+- La pantalla Acerca de y los avisos de copyright ahora nombran a los contribuidores de LibreStatic
+Problemas: github.com/LibreStatic/opencinecam/issues
+</es-ES>
+<pt-BR>
+OpenCineCam 2.0.2:
+- A tela Sobre e os avisos de direitos autorais agora citam os colaboradores da LibreStatic
+Problemas: github.com/LibreStatic/opencinecam/issues
+</pt-BR>
+<pt-PT>
+OpenCineCam 2.0.2:
+- O ecrã Sobre e os avisos de direitos de autor indicam agora os colaboradores da LibreStatic
+Problemas: github.com/LibreStatic/opencinecam/issues
+</pt-PT>
+<fr-FR>
+OpenCineCam 2.0.2 :
+- L’écran À propos et les mentions de copyright citent désormais les contributeurs de LibreStatic
+Problèmes : github.com/LibreStatic/opencinecam/issues
+</fr-FR>
+<de-DE>
+OpenCineCam 2.0.2:
+- Der Bildschirm „Info“ und die Copyright-Hinweise nennen jetzt die Mitwirkenden von LibreStatic
+Probleme: github.com/LibreStatic/opencinecam/issues
+</de-DE>
+<it-IT>
+OpenCineCam 2.0.2:
+- La schermata Info e le note di copyright ora citano i collaboratori di LibreStatic
+Problemi: github.com/LibreStatic/opencinecam/issues
+</it-IT>
