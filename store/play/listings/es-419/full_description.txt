@@ -3,8 +3,8 @@ OpenCineCam es una cámara de cine manual de código abierto para Android. Te da
 LICENCIAS INSTITUCIONALES
 Organismos públicos, centros de estudiantes y grupos científicos: consultas en GitHub Discussions, Issues o support@librestatic.com.
 
-VERSIÓN 1.0
-Esta es la versión 1.0 de OpenCineCam. Algunos modos son experimentales y permanecen ocultos si tu teléfono no cumple los requisitos, y los resultados varían de un teléfono a otro. Tus comentarios son bienvenidos y definen lo que viene: abre una incidencia en la página del proyecto en GitHub.
+MODOS EXPERIMENTALES
+Algunos modos son experimentales y permanecen ocultos si tu teléfono no cumple los requisitos, y los resultados varían de un teléfono a otro. Tus comentarios son bienvenidos y definen lo que viene: abre una incidencia en la página del proyecto en GitHub.
 
 CONTROL MANUAL
 • ISO, tiempo u ángulo de obturación, balance de blancos en Kelvin con matiz, foco manual y zoom
@@ -17,7 +17,7 @@ CONTROL MANUAL
 
 MODOS DE CAPTURA
 • Foto, ráfaga, bracketing, light painting, video, cámara lenta y time-lapse
-• La foto RAW (DNG), el video LOG y el video HLG son modos experimentales restringidos, disponibles solo en teléfonos que los califican
+• La foto RAW (DNG), el video RAW, el video LOG y el video HLG son modos experimentales restringidos, disponibles solo en teléfonos que los califican
 • Desanamorfosis para lentes adaptadores
 • Temporizador y botones asignables, incluidas las teclas de volumen
 
@@ -44,6 +44,7 @@ MEDIOS Y TRANSFERENCIA
 • Galería integrada con reproducción, renombrado, compartir y eliminar
 • Proxies de edición generados en el dispositivo cuando los pides
 • Subida opcional de tomas a tu propio servidor WebDAV por HTTPS, iniciada por ti o automática para las tomas nuevas (desactivada por defecto, solo por Wi-Fi salvo que permitas datos móviles)
+• Unidad de red: abre las tomas RAW desde una computadora en tu red local
 
 PENSADA PARA PLEGABLES
 • Diseños que se adaptan a teléfonos, tablets y plegables, incluida la bisagra
@@ -56,5 +57,5 @@ Las capacidades dependen de lo que exponga la implementación de Camera2 de tu t
 PRIVACIDAD
 • Tu material se queda en tu dispositivo
 • La cámara y el micrófono se usan solo para capturar; la ubicación, solo si activas el geoetiquetado
-• El único uso de red es la subida WebDAV opcional que configures
+• La red se usa solo para la subida WebDAV y la unidad de red, desactivadas por defecto
 • Licencia Apache-2.0

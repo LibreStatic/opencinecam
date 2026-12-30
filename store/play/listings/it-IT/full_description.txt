@@ -3,8 +3,8 @@ OpenCineCam è una cinecamera manuale open source per Android. Ti dà il control
 LICENZE ISTITUZIONALI
 Enti pubblici, studenti e ricercatori: richieste tramite GitHub Discussions, Issues o support@librestatic.com.
 
-VERSIONE 1.0
-Questa è OpenCineCam 1.0. Alcune modalità sono sperimentali e restano nascoste se il tuo telefono non è idoneo, e i risultati variano da un telefono all'altro. I tuoi commenti sono benvenuti e orientano ciò che verrà: apri una issue nella pagina del progetto su GitHub.
+MODALITÀ SPERIMENTALI
+Alcune modalità sono sperimentali e restano nascoste se il tuo telefono non è idoneo, e i risultati variano da un telefono all'altro. I tuoi commenti sono benvenuti e orientano ciò che verrà: apri una issue nella pagina del progetto su GitHub.
 
 CONTROLLO MANUALE
 • ISO, tempo o angolo di otturazione, bilanciamento del bianco in Kelvin con tinta, messa a fuoco manuale e zoom
@@ -17,7 +17,7 @@ CONTROLLO MANUALE
 
 MODALITÀ DI RIPRESA
 • Foto, raffica, bracketing, light painting, video, slow motion e time-lapse
-• Foto RAW (DNG), video LOG e video HLG sono modalità sperimentali vincolate, disponibili solo sui telefoni che le qualificano
+• Foto RAW (DNG), video RAW, video LOG e video HLG sono modalità sperimentali vincolate, disponibili solo sui telefoni che le qualificano
 • De-squeeze anamorfico per obiettivi con adattatore
 • Autoscatto e pulsanti assegnabili, inclusi i tasti del volume
 
@@ -43,7 +43,8 @@ FLUSSO DI PRODUZIONE
 MEDIA E TRASFERIMENTO
 • Galleria integrata con riproduzione, rinomina, condivisione ed eliminazione
 • Proxy di montaggio generati sul dispositivo quando li richiedi
-• Caricamento facoltativo delle riprese sul tuo server WebDAV via HTTPS, avviato da te o automatico per le nuove riprese (disattivato per impostazione predefinita, solo in Wi-Fi salvo che tu consenta i dati mobili)
+• Caricamento facoltativo delle riprese sul tuo server WebDAV via HTTPS, avviato da te o automatico per le nuove riprese (disattivato di default, solo in Wi-Fi salvo che tu consenta i dati mobili)
+• Unità di rete: apri le riprese RAW da un computer della rete locale
 
 PENSATA PER I PIEGHEVOLI
 • Layout che si adattano a telefoni, tablet e pieghevoli, cerniera compresa
@@ -56,5 +57,5 @@ Le funzionalità dipendono da ciò che l'implementazione Camera2 del tuo telefon
 PRIVACY
 • Le tue riprese restano sul tuo dispositivo
 • Fotocamera e microfono servono solo per la ripresa; la posizione solo se attivi il geotag
-• L'unico uso della rete è il caricamento WebDAV facoltativo che configuri
+• La rete serve solo per il caricamento WebDAV e l'unità di rete, disattivati per impostazione predefinita
 • Licenza Apache-2.0

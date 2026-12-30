@@ -3,8 +3,8 @@ O OpenCineCam é uma câmara de cinema manual de código aberto para Android. Co
 LICENÇAS INSTITUCIONAIS
 Organismos públicos, estudantes e investigadores: pedidos via GitHub Discussions, Issues ou support@librestatic.com.
 
-VERSÃO 1.0
-Esta é a versão 1.0 do OpenCineCam. Alguns modos são experimentais e ficam ocultos se o seu telemóvel não se qualificar, e os resultados variam de telemóvel para telemóvel. Os seus comentários são bem-vindos e definem o que vem a seguir: abra uma issue na página do projeto no GitHub.
+MODOS EXPERIMENTAIS
+Alguns modos são experimentais e ficam ocultos se o seu telemóvel não se qualificar, e os resultados variam de telemóvel para telemóvel. Os seus comentários são bem-vindos e definem o que vem a seguir: abra uma issue na página do projeto no GitHub.
 
 CONTROLO MANUAL
 • ISO, tempo ou ângulo de obturação, balanço de brancos em Kelvin com matiz, foco manual e zoom
@@ -17,7 +17,7 @@ CONTROLO MANUAL
 
 MODOS DE CAPTURA
 • Foto, rajada, bracketing, light painting, vídeo, câmara lenta e time-lapse
-• A foto RAW (DNG), o vídeo LOG e o vídeo HLG são modos experimentais restritos, disponíveis apenas em telemóveis que se qualificam
+• A foto RAW (DNG), o vídeo RAW, o vídeo LOG e o vídeo HLG são modos experimentais restritos, disponíveis apenas em telemóveis que se qualificam
 • Desanamorfose para lentes adaptadoras
 • Temporizador e botões atribuíveis, incluindo as teclas de volume
 
@@ -44,6 +44,7 @@ MULTIMÉDIA E TRANSFERÊNCIA
 • Galeria integrada com reprodução, mudança de nome, partilha e eliminação
 • Proxies de edição gerados no dispositivo quando os pede
 • Envio opcional dos takes para o seu próprio servidor WebDAV por HTTPS, iniciado por si ou automático para os novos takes (desativado por predefinição, só por Wi-Fi, exceto se permitir dados móveis)
+• Unidade de rede: abra os takes RAW num computador da sua rede local
 
 PENSADO PARA DOBRÁVEIS
 • Layouts que se adaptam a telemóveis, tablets e dobráveis, incluindo a dobradiça
@@ -56,5 +57,5 @@ As capacidades dependem do que a implementação Camera2 do seu telemóvel expõ
 PRIVACIDADE
 • As suas gravações ficam no seu dispositivo
 • A câmara e o microfone são usados só para captura; a localização apenas se ativar a geomarcação
-• A única utilização de rede é o envio WebDAV opcional que configurar
+• A rede é usada só para o envio WebDAV e a unidade de rede, desativados por predefinição
 • Licença Apache-2.0

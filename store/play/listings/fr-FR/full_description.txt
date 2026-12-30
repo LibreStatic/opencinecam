@@ -3,8 +3,8 @@ OpenCineCam est une caméra cinéma manuelle open source pour Android. Elle vous
 LICENCES INSTITUTIONNELLES
 Organismes publics, étudiants et chercheurs : demandes via GitHub Discussions, Issues ou support@librestatic.com.
 
-VERSION 1.0
-Voici OpenCineCam 1.0. Certains modes sont expérimentaux et restent masqués si votre téléphone n'est pas qualifié, et les résultats varient d'un téléphone à l'autre. Vos retours sont les bienvenus et orientent la suite : ouvrez un ticket sur la page du projet sur GitHub.
+MODES EXPÉRIMENTAUX
+Certains modes sont expérimentaux et restent masqués si votre téléphone n'est pas qualifié, et les résultats varient d'un téléphone à l'autre. Vos retours sont les bienvenus et orientent la suite : ouvrez un ticket sur la page du projet sur GitHub.
 
 CONTRÔLE MANUEL
 • ISO, vitesse ou angle d'obturation, balance des blancs en Kelvin avec teinte, mise au point manuelle et zoom
@@ -17,7 +17,7 @@ CONTRÔLE MANUEL
 
 MODES DE CAPTURE
 • Photo, rafale, bracketing, light painting, vidéo, ralenti et time-lapse
-• La photo RAW (DNG), la vidéo LOG et la vidéo HLG sont des modes expérimentaux restreints, disponibles uniquement sur les téléphones qualifiés
+• Photo RAW (DNG), vidéo RAW, LOG et HLG : modes expérimentaux, uniquement sur les téléphones qualifiés
 • Désanamorphose pour objectifs d'adaptation
 • Retardateur et boutons assignables, y compris les touches de volume
 
@@ -30,20 +30,21 @@ MONITORING
 VIDÉO ET AUDIO
 • Encodage vidéo AVC ou HEVC matériel
 • Audio AAC dans le MP4, ou fichiers WAV ou FLAC sans perte séparés
-• Vumètres audio en direct, réglage du gain et écoute au casque
+• Vumètres en direct, réglage du gain et écoute au casque
 • Pause et reprise au sein d'une même prise
 • Micro USB et autres entrées audio externes
 
 FLUX DE PRODUCTION
 • Timecode SMPTE enregistré dans un fichier JSON annexe
 • Clap de production : projet, caméra, scène, bobine, objectif et prise
-• Préréglages portables à enregistrer, importer et exporter
+• Préréglages à enregistrer, importer et exporter
 • Géolocalisation facultative, désactivée par défaut
 
 MÉDIAS ET TRANSFERT
 • Galerie intégrée avec lecture, renommage, partage et suppression
 • Proxys de montage générés sur l'appareil à votre demande
-• Envoi facultatif des prises vers votre propre serveur WebDAV en HTTPS, lancé par vous ou automatique pour les nouvelles prises (désactivé par défaut, en Wi-Fi uniquement sauf si vous autorisez les données mobiles)
+• Envoi facultatif des prises vers votre propre serveur WebDAV en HTTPS, manuel ou automatique pour les nouvelles prises (désactivé par défaut, en Wi-Fi uniquement sauf si vous autorisez les données mobiles)
+• Lecteur réseau : ouvrez les prises RAW depuis un ordinateur du réseau local
 
 ADAPTÉ AUX PLIABLES
 • Interfaces adaptées aux téléphones, tablettes et pliables, charnière comprise
@@ -56,5 +57,5 @@ Les capacités dépendent de ce que l'implémentation Camera2 de votre télépho
 CONFIDENTIALITÉ
 • Vos rushes restent sur votre appareil
 • La caméra et le micro servent uniquement à la capture ; la position seulement si vous activez la géolocalisation
-• Le seul usage du réseau est l'envoi WebDAV facultatif que vous configurez
+• Le réseau ne sert qu'à l'envoi WebDAV et au lecteur réseau, désactivés par défaut
 • Licence Apache-2.0
