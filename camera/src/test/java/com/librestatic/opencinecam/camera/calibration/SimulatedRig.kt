@@ -1,6 +1,8 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 package com.librestatic.opencinecam.camera.calibration
 
+import java.lang.ref.SoftReference
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.roundToInt
 
 /** One simulated physical lens: its place on the zoom scale and how it differs from the reference lens. */
@@ -84,7 +86,12 @@ internal class SimulatedRig(
         )
     }
 
-    fun frameFor(index: Int, zoom: Float): RgbaFrame = frames.getOrPut(index to (zoom * 1000).roundToInt()) { render(lenses[index], zoom) }
+    fun frameFor(index: Int, zoom: Float): RgbaFrame = frames.getOrPut(index to (zoom * 1000).roundToInt()) { rendered(lenses[index], zoom) }
+
+    private fun rendered(lens: SimLens, zoom: Float): RgbaFrame {
+        val key = FrameKey(lens, zoom)
+        return RENDERED[key]?.get() ?: render(lens, zoom).also { RENDERED[key] = SoftReference(it) }
+    }
 
     private fun render(lens: SimLens, zoom: Float): RgbaFrame {
         val w = WIDTH; val h = HEIGHT
@@ -113,7 +120,24 @@ internal class SimulatedRig(
         return RgbaFrame(w, h, px)
     }
 
+    /** Everything [render] reads: two rigs with equal keys show the same pixels. */
+    private data class FrameKey(
+        val scale: Float,
+        val txPx: Float,
+        val tyPx: Float,
+        val matrix: List<Float>,
+        val gains: List<Float>,
+        val ev: Float,
+        val zoom: Float,
+    ) {
+        constructor(lens: SimLens, zoom: Float) :
+            this(lens.scale, lens.txPx, lens.tyPx, lens.matrix.toList(), lens.gains.toList(), lens.ev, zoom)
+    }
+
     companion object {
+        /** Frames shared by every rig in the JVM: rendering one costs far more than analysing it, and nothing writes to them. */
+        private val RENDERED = ConcurrentHashMap<FrameKey, SoftReference<RgbaFrame>>()
+
         const val WIDTH = 640
         const val HEIGHT = 360
         private const val CELL_W = 53.0
