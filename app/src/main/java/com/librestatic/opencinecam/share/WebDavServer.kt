@@ -526,8 +526,10 @@ internal class WebDavServer(
         } finally {
             connection.writing = false
             if (activity) {
-                streaming.decrementAndGet()
+                // In this order: with no stream counted, lastActivityMs() reads the mark, and until it is set
+                // that is still the time before the transfer, which a long one leaves past the idle limit.
                 lastActivity.set(clock.nowMs())
+                streaming.decrementAndGet()
             }
         }
     }
