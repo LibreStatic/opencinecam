@@ -23,7 +23,7 @@ swap the build of a release that Google has not approved yet. Any remaining word
 | CI version code | `GITHUB_RUN_NUMBER + 100` (`.github/workflows/play-prerelease.yml`) |
 | Release notes | `store/play/release-notes/<versionName>.txt`, one `<locale>…</locale>` block per folder in `store/play/listings/` |
 | Signed bundle | `tools/build-play-bundle.sh`, which uses the upload key from `~/.android/opencinecam/keystore.properties` |
-| CI gate | `./gradlew --no-daemon --dependency-verification=strict --console=plain lint test assembleDebug` and `python3 tools/validate_plan_system.py` |
+| CI gate | `./gradlew --no-daemon --dependency-verification=strict --console=plain lint test assembleDebug staticAnalysis`, `./tools/check_format.sh`, `python3 -m unittest discover -s tools/tests -p "test_*.py"` and `python3 tools/validate_plan_system.py` |
 
 ## Steps
 
@@ -50,9 +50,22 @@ swap the build of a release that Google has not approved yet. Any remaining word
    - Each block must stay at most 500 characters; check that with a script.
    - Commit: `docs(release): add <versionName> release notes`.
 
-4. **Local CI gate, before pushing.**
-   - Create a clean worktree:
+3b. **Baseline profile.** Regenerate it once per release, before the gate.
+   - Skip it only when nothing under `app/src/main`, `camera/src/main`, `media/src/main`, `core/model/src/main` or
+     `baselineprofile/` and no dependency changed since the last commit to `app/src/main/generated/baselineProfiles/`.
+     Say so in the report.
+   - It needs one device or emulator on API 33 or newer; pick it with `ANDROID_SERIAL`. Check `free -h` before starting
+     an emulator, and run nothing else heavy meanwhile. If none is available, stop and ask the user.
+   - Generate from the release commit, never from a tree with unrelated changes. Create the clean worktree now:
      `git worktree add --detach ~/.cache/claude-tmp/libremagic/release-wt main`. Never use /tmp or /dev/shm.
+   - Run `./gradlew :app:generateBaselineProfile` there. Check that `baseline-prof.txt` and `startup-prof.txt` are not empty
+     and still name the startup, capture and gallery classes.
+   - Copy both files to the same path in `main` and commit them alone: `chore(release): regenerate baseline profiles`.
+     Then restore them in the worktree (`git checkout -- app/src/main/generated/baselineProfiles`).
+
+4. **Local CI gate, before pushing.**
+   - Use the clean worktree from step 3b, moved to the current `main` (`git checkout --detach main`). If step 3b was
+     skipped, create it with the command given there.
    - Run the CI gate there with `--continue`, `JAVA_HOME=/usr/lib/jvm/java-17-openjdk`,
      `ANDROID_HOME=ANDROID_SDK_ROOT=$HOME/Android/Sdk`, and
      `GRADLE_OPTS="-Dorg.gradle.parallel=true -Dorg.gradle.workers.max=4 -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvm.options=-Xmx3g"`.

@@ -702,7 +702,7 @@ object Mp4MoovRebuilder {
         val sps = nals.filter { it.isNotEmpty() && (it[0].toInt() shr 1) and 0x3F == 33 }
         val pps = nals.filter { it.isNotEmpty() && (it[0].toInt() shr 1) and 0x3F == 34 }
         require(sps.isNotEmpty() && pps.isNotEmpty()) { "HEVC csd-0 lacks an SPS or PPS" }
-        val h = try { parseHevcSps(sps.first()) } catch (e: IllegalArgumentException) { throw IllegalArgumentException("unparseable HEVC SPS: ${e.message}") }
+        val h = try { parseHevcSps(sps.first()) } catch (e: IllegalArgumentException) { throw IllegalArgumentException("unparseable HEVC SPS: ${e.message}", e) }
         val out = ByteArrayOutputStream()
         out.write(1)
         out.write((h.profileSpace shl 6) or (h.tier shl 5) or h.profileIdc)
