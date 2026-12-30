@@ -1,0 +1,40 @@
+<en-US>
+OpenCineCam 2.0.3:
+- Network drive: fixed a case where it could turn off just as a copy longer than 15 minutes finished
+Report problems at github.com/LibreStatic/opencinecam/issues
+</en-US>
+<es-419>
+OpenCineCam 2.0.3:
+- Unidad de red: se corrigió un caso en que podía detenerse justo al terminar una copia de más de 15 minutos
+Problemas: github.com/LibreStatic/opencinecam/issues
+</es-419>
+<es-ES>
+OpenCineCam 2.0.3:
+- Unidad de red: se ha corregido un caso en que podía detenerse justo al terminar una copia de más de 15 minutos
+Problemas: github.com/LibreStatic/opencinecam/issues
+</es-ES>
+<pt-BR>
+OpenCineCam 2.0.3:
+- Unidade de rede: corrigido um caso em que ela podia parar bem no fim de uma cópia de mais de 15 minutos
+Problemas: github.com/LibreStatic/opencinecam/issues
+</pt-BR>
+<pt-PT>
+OpenCineCam 2.0.3:
+- Unidade de rede: corrigido um caso em que podia parar mesmo no fim de uma cópia com mais de 15 minutos
+Problemas: github.com/LibreStatic/opencinecam/issues
+</pt-PT>
+<fr-FR>
+OpenCineCam 2.0.3 :
+- Lecteur réseau : correction d’un cas où il pouvait s’arrêter juste à la fin d’une copie de plus de 15 minutes
+Problèmes : github.com/LibreStatic/opencinecam/issues
+</fr-FR>
+<de-DE>
+OpenCineCam 2.0.3:
+- Netzlaufwerk: Ein Fehler wurde behoben, durch den es genau am Ende eines Kopiervorgangs von über 15 Minuten beendet werden konnte
+Probleme: github.com/LibreStatic/opencinecam/issues
+</de-DE>
+<it-IT>
+OpenCineCam 2.0.3:
+- Unità di rete: corretto un caso in cui poteva fermarsi proprio al termine di una copia di oltre 15 minuti
+Problemi: github.com/LibreStatic/opencinecam/issues
+</it-IT>
