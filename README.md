@@ -34,7 +34,7 @@ The [user guide](docs/user-guide.md) explains where each feature lives and how t
 
 - Photo, burst, bracket, light painting, video, slow motion (real 120/240 fps high-speed takes where the device offers them) and time lapse.
 - Gated experimental modes: RAW photo (DNG), LOG (OCLog2, HEVC Main10), HLG, APV and RAW video. They stay unavailable unless the device qualifies; APV currently takes its documented unsupported branch.
-- **RAW video** (`.ocraw`): a qualification run measures the storage and the camera at each configuration, and only what the device sustains without losing frames is offered. It has optional lossless compression, a manual crop with saved windows, in-app playback and CinemaDNG export.
+- **RAW video** (`.ocraw`): a qualification run measures the storage and the camera at each configuration, and only what the device sustains without losing frames is offered. It has optional lossless or near-lossless compression, a manual crop with saved windows, in-app playback and CinemaDNG export.
 - HLG video mode tagged as BT.2020 HLG, with an HDR10 (PQ) option where the camera and a hardware encoder support it.
 - Hardware AVC/HEVC video (software AVC only for time lapse, or for regular video under the Adaptive policy).
 - **FPS LOCK**: holds the video frame rate in low light by keeping the shutter at 1/fps; on cameras that ignore the exposure priority request, the hold is emulated with manual exposure.

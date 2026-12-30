@@ -48,9 +48,12 @@ Open the mode selector (**MODE**) to switch modes:
 | Log | OCLog2 LOG video in HEVC Main10. **Experimental.** |
 | HLG | HDR video tagged as BT.2020 HLG. **Experimental.** |
 | RAW photo | DNG stills. **Experimental.** |
-| APV, RAW video | **Experimental.** Currently not supported on any device. |
+| RAW video | Sensor frames in one `.ocraw` file per take. **Experimental.** Needs a qualification run first, see below. |
+| APV | **Experimental.** Currently not supported on any device. |
 
 LOG and HLG are shown as **Experimental** until your camera has a verified OpenCineLog profile. **Settings › About and diagnostics › Mode availability** lists every mode and why it is or is not available.
+
+**RAW video.** The first time you choose it, OpenCineCam offers to qualify the device: it measures the storage and the camera at each RAW configuration, and then offers only the ones the device sustains without losing frames. The camera is unavailable while it runs, and the phone may warm up. If no configuration passes, RAW video stays unavailable. To edit a take, open it in the gallery and choose **Export CinemaDNG**, or copy it from a computer with the [network drive](#network-drive).
 
 **HDR format.** In **Video and photography**, HLG takes can record as **HLG** or **HDR10** (PQ). The choice appears only where the camera and a hardware encoder support HDR10. It applies to the next take.
 
@@ -249,6 +252,20 @@ Transfers use Wi-Fi only, unless you turn on **Allow cellular and metered networ
 
 **Ignore certificates (LAN)** is only for a destination with a private or loopback IP address. It allows server impersonation. Leave it off unless you trust the local network.
 
+### Network drive
+
+The network drive lets a computer on the same Wi-Fi, hotspot or USB tethering open your RAW video takes. It is off by default. Each take is a folder with its CinemaDNG frames and its WAV. Nothing can be changed or deleted from the computer.
+
+1. Open **Settings › WebDAV queue › Network drive** and turn on **Share over network**.
+2. On the computer, connect to the address shown, with the user and password shown. **How to connect** has the steps for Windows, macOS and Linux.
+3. Copy the take's folder to the computer's disk before editing. Frames are generated as they are read, which is too slow to play over the network.
+
+**Show original .ocraw files** adds the original file to each folder.
+
+The drive stops by itself after 15 minutes without copying, when a take starts recording, and when the phone leaves the network it started on. The password changes every time it starts.
+
+**Nothing is encrypted.** Anyone on the network could see the files you copy, so use it only on networks you trust.
+
 ## Foldables and the cover screen
 
 On a foldable, open **Displays and foldables** from the capture screen or from Settings.
@@ -302,4 +319,4 @@ Then choose **Save as file**, **Share** or **Copy as text**. Nothing is sent unt
 
 ## Privacy
 
-OpenCineCam has no accounts, ads, analytics or tracking. Network access is used only for the WebDAV transfers you turn on, to the server you choose. See the [privacy policy](privacy/index.md).
+OpenCineCam has no accounts, ads, analytics or tracking. Network access is used only for two features, both off by default: WebDAV transfers to the server you choose, and the network drive, which works only on your local network and is not encrypted. See the [privacy policy](privacy/index.md).
