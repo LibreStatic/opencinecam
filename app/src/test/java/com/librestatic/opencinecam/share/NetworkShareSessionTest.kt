@@ -8,6 +8,8 @@ import java.net.InetAddress
 import java.net.InetSocketAddress
 import java.net.ServerSocket
 import java.net.Socket
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicLong
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -46,6 +48,13 @@ class NetworkShareSessionTest {
     } catch (_: java.io.IOException) {
         false
     }
+
+    /**
+     * Returns once the server has finished the previous request on [client]. A response is complete for the
+     * client before the server marks the activity, so moving the clock right after it races that mark. One
+     * worker serves a connection's requests in order, and OPTIONS itself does not count as activity.
+     */
+    private fun awaitServed(client: RawHttpClient) = assertEquals(200, client.request("OPTIONS", "/").status)
 
     @Test
     fun startsOnTheGivenAddressesAndReportsTheirUrls() {
@@ -130,11 +139,13 @@ class NetworkShareSessionTest {
 
             // Opening a take's folder counts.
             assertEquals(207, c.request("PROPFIND", "/$take/", mapOf("Depth" to "1")).status)
+            awaitServed(c)
             clock.advance(NetworkShareSession.IDLE_STOP_MS - 1)
             assertNull(session.tick())
 
             // So does a GET that sends a body.
             assertEquals(206, c.request("GET", "/$take/${take}_000000.dng", mapOf("Range" to "bytes=0-9")).status)
+            awaitServed(c)
             clock.advance(NetworkShareSession.IDLE_STOP_MS - 1)
             assertNull(session.tick())
         }
@@ -142,6 +153,55 @@ class NetworkShareSessionTest {
         RawHttpClient(loopback, port).use { assertEquals(401, it.request("GET", "/$take/${take}_000000.dng").status) }
         clock.advance(1)
         assertEquals(NetworkShareStopReason.IDLE, session.tick())
+    }
+
+    @Test
+    fun aLongTransferNeverLooksIdleAsItEnds() {
+        // Reads the idle time whenever the server reads the clock, so also between the steps that end a transfer.
+        val now = AtomicLong(1_000_000)
+        val longestIdle = AtomicLong(-1)
+        val transferring = AtomicBoolean()
+        val sampling = ThreadLocal.withInitial { false }
+        lateinit var server: WebDavServer
+        val watched = object : ShareClock {
+            override fun nowMs(): Long {
+                if (transferring.get() && !sampling.get()) {
+                    sampling.set(true)
+                    try {
+                        longestIdle.accumulateAndGet(now.get() - server.lastActivityMs(), ::maxOf)
+                    } finally {
+                        sampling.set(false)
+                    }
+                }
+                return now.get()
+            }
+        }
+        val fixture = ShareFixture.take()
+        val slow = AtomicBoolean()
+        val take = ShareTake(fixture.key, fixture.fileName, fixture.size, fixture.modifiedMs) {
+            // The body opens the take once it streams: that transfer lasts longer than the idle limit.
+            if (slow.getAndSet(false)) {
+                now.addAndGet(NetworkShareSession.IDLE_STOP_MS + 1)
+                transferring.set(true)
+            }
+            fixture.open()
+        }
+        val credentials = ShareCredentials("occ", "k7pq2m9xwe4hjtna")
+        server = WebDavServer(ShareTree({ listOf(take) }, watched), DigestAuthenticator(credentials, watched), watched)
+        try {
+            val port = freePort()
+            server.bind(listOf(loopback), port..port)
+            RawHttpClient(loopback, port, "occ", "k7pq2m9xwe4hjtna").use { c ->
+                val frame = "/${ShareFixture.TAKE}/${ShareFixture.TAKE}_000000.dng"
+                assertEquals(200, c.request("HEAD", frame).status) // indexes the take
+                slow.set(true)
+                assertEquals(206, c.request("GET", frame, mapOf("Range" to "bytes=0-9")).status)
+                awaitServed(c)
+            }
+            assertEquals(0L, longestIdle.get())
+        } finally {
+            server.close()
+        }
     }
 
     @Test
